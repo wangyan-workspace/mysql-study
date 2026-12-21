@@ -62,3 +62,26 @@ insert into lesson_student (lesson_id, student_id) values
   (1, 4), (2, 4), (3, 4),
   (1, 5), (2, 5),
   (1, 6), (4, 6);
+
+-- 查询张三选修了哪些课程
+-- 普通查询
+select lesson_id from lesson_student where student_id = 1;
+select * from lesson where id in (select lesson_id from lesson_student where student_id = 1);
+-- 笛卡尔积关联查询
+select * from lesson, lesson_student where lesson.id = lesson_student.lesson_id and lesson_student.student_id = 1;
+-- INNER JOIN(内连接)
+select * from lesson inner join lesson_student on lesson.id = lesson_student.lesson_id and lesson_student.student_id = 1;
+
+-- 查询 Java 程序设计被哪些学生选修了
+-- Java 程序设计的 id 为 2
+-- 普通查询
+select student_id from lesson_student where lesson_id = 2;
+select * from student where id in (select student_id from lesson_student where lesson_id = 2);
+-- 笛卡尔积关联查询
+select * from student, lesson_student where student.id = lesson_student.student_id and lesson_student.lesson_id = 2;
+-- INNER JOIN(内连接)
+select * from student inner join lesson_student on student.id = lesson_student.student_id and lesson_student.lesson_id = 2;
+-- 左外连接
+select * from student left join lesson_student on student.id = lesson_student.student_id and lesson_student.lesson_id = 2;
+-- 右外连接
+select * from student right join lesson_student on student.id = lesson_student.student_id and lesson_student.lesson_id = 2;
